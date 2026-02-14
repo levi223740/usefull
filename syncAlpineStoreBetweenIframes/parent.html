@@ -1,0 +1,31 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <script defer src="utils.js"></script>
+  <script defer src="alpine.js"></script>
+  <style>
+  body {
+    background: black;
+    color: white;
+  }
+  * {
+    font-size: 3rem;
+  }
+  </style>
+</head>
+<body>
+
+<div x-data x-init="">
+  <button @click="$store.shared.global.count++">+</button>
+  <span x-text="$store.shared.global.count"></span>
+</div>
+
+<!-- your simple iframe auto-height -->
+<iframe id="astra" class="child" src="child.html" style="width:100%;border:0;display:block"
+  onload="this.style.height=this.contentDocument.body.scrollHeight+'px'"></iframe>
+<script>
+</script>
+
+</body>
+</html>
