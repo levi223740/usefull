@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <script defer src="alpine.js"></script>
+  <style>
+  body {
+    background: black;
+    color: white;
+  }
+  html,body{margin:0}</style>
+</head>
+<body>
+
+<div x-data style="padding:12px">
+  <button @click="window.parent.Alpine.store('shared').global.count++;">child +</button>
+  <span x-text="$store.shared.global.count"></span>
+
+</div>
+
+<script>
+document.addEventListener('alpine:init', () => {
+  Alpine.store('shared', { global: {count: 0}}); // will be filled by parent
+
+});
+</script>
+
+</body>
+</html>
